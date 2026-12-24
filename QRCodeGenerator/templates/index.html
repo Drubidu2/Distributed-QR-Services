@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QR code generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Generate a QR Code</h1>
+    <form method="get" action="/generate">
+      <label for="text">Enter text or link:</label>
+      <input type="text" name="text" id="text" required>
+
+      <label for="format">Format:</label>
+      <select name="format" id="format">
+        <option value="png">PNG (raster)</option>
+        <option value="svg">SVG (vector)</option>
+      </select>
+
+      <label for="size">Box size (px, PNG only):</label>
+      <input type="number" name="size" id="size" min="1" max="16" value="10">
+
+      <input type="submit" value="Generate">
+    </form>
+  </div>
+</body>
+</html>

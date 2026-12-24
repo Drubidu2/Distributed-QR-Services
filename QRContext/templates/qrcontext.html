@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus QR</title>
+<style>
+body{max-width:780px;margin:4vh auto;padding:0 18px;font:16px/1.5 system-ui;background:#edf3f4;color:#163347}
+section{padding:18px 22px;background:white;border-radius:12px;margin:14px 0}
+h1,h2{margin:0 0 10px} h2{font-size:20px}
+button,input,select{font:inherit;border:1px solid #a4bdc4;border-radius:6px;padding:7px 12px;margin:3px 4px 3px 0;max-width:95%}
+button{color:white;background:#096a70;border-color:#096a70;cursor:pointer}
+button:hover{background:#124455} img{vertical-align:middle} #status{font-weight:600;color:#80400a}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+</style>
+<script defer src="/static/login.js"></script>
+<script defer src="/static/messages.js"></script>
+<script defer src="/static/main.js"></script>
+</head>
+<body data-user="{{ username or '' }}">
+<h1>Campus QR</h1>
+<section>
+{% if username %}
+<img src="/api/generate_qr" alt="My user QR code" width="104"> Signed in as <b>{{ username }}</b>
+<button id="logout">Sign out</button><button id="leave">Check out</button>
+{% elif demo %}
+<h2>Choose a demo account</h2>
+{% for account in accounts %}<button data-account="{{ account }}">{{ account }}</button>{% endfor %}
+{% else %}<a href="/login">Sign in with Fenix</a>{% endif %}
+</section>
+<section>
+<h2>Look up a place or person</h2>
+<form id="search"><input aria-label="QR payload" id="code" value="rooms/1" required><button>Open</button></form>
+{% if demo %}<p>Try rooms/1, rooms/2, restaurants/1, users/alex or users/sam.</p>{% endif %}
+<label id="scan" hidden>Read a QR image <input type="file" id="image" accept="image/*" capture="environment"></label>
+</section>
+<p id="status" role="status"></p>
+<section id="result" hidden></section>
+</body></html>
